@@ -3,6 +3,9 @@
   --v3dt-primary: #0876d8;
   --v3dt-primary-soft: #eaf5ff;
   --v3dt-on-primary: #fff;
+  --v3dt-danger: #c81e38;
+  --v3dt-danger-border: #f1b5bf;
+  --v3dt-on-danger: #fff;
   --v3dt-background: #fff;
   --v3dt-header-background: #f4f8fc;
   --v3dt-hover-background: #f9fcff;
@@ -34,6 +37,9 @@
   --v3dt-primary: #4ea8f5;
   --v3dt-primary-soft: #173049;
   --v3dt-on-primary: #0b1a29;
+  --v3dt-danger: #ff8a98;
+  --v3dt-danger-border: #7a3843;
+  --v3dt-on-danger: #0b1a29;
   --v3dt-background: #14202c;
   --v3dt-header-background: #1a2a3a;
   --v3dt-hover-background: #192838;
@@ -166,14 +172,14 @@
 }
 
 .v3dt-button-danger {
-  border-color: #f1b5bf;
-  color: #c81e38;
+  border-color: var(--v3dt-danger-border);
+  color: var(--v3dt-danger);
 }
 
 .v3dt-button-danger:hover {
-  border-color: #c81e38;
-  background: #c81e38;
-  color: #fff;
+  border-color: var(--v3dt-danger);
+  background: var(--v3dt-danger);
+  color: var(--v3dt-on-danger);
 }
 
 .v3dt-button-icon {

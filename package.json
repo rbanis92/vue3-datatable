@@ -1,6 +1,6 @@
 {
   "name": "vue3-datatable3",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vue 3 data table on DataTables.net v3: server-side data, search, filters, date range, bulk selection, column chooser, cell slots and mobile cards. No jQuery.",
   "keywords": [
     "vue",

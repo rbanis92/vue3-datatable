@@ -147,6 +147,7 @@ describe('toolbar', () => {
     expect(wrapper.find('.v3dt-length').exists()).toBe(false)
     expect(wrapper.find('.v3dt-dropdown').exists()).toBe(false)
     expect(wrapper.find('.v3dt-info').exists()).toBe(false)
+    expect(wrapper.find('.v3dt-toolbar').exists()).toBe(false)
   })
 
   it('shows info without a total', async () => {

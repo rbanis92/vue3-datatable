@@ -11,6 +11,15 @@ export const rows = Array.from({ length: 137 }, (_, index) => ({
   created_at: new Date(Date.UTC(2026, index % 12, 1 + (index % 28))).toISOString().slice(0, 10)
 }))
 
+export const columns = [
+  { data: 'id', title: 'ID' },
+  { data: 'name', title: 'Name', toggleable: false },
+  { data: 'city', title: 'City' },
+  { data: 'status', title: 'Status' },
+  { data: 'balance', title: 'Balance', className: 'dt-right' },
+  { data: 'created_at', title: 'Created' }
+]
+
 /** Answers like a server for DataTables */
 export async function fakeServer (params, { signal } = {}) {
   await new Promise((resolve, reject) => {

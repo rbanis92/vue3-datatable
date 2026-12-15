@@ -78,6 +78,12 @@ const actions = computed(() => settings.value.bulkActions.filter(action => {
 }))
 const showBulk = computed(() => selection.hasSelection.value && (actions.value.length > 0 || Boolean(slots['bulk-actions'])))
 
+const showToolbar = computed(() => {
+  const { filters, dateFilter } = settings.value
+  return Boolean(lengths.value.length || filters.length || dateFilter || showSearch.value || showColumns.value || showBulk.value ||
+    slots.filters || slots['toolbar-start'] || slots['toolbar-end'])
+})
+
 const infoText = computed(() => {
   if (!pageInfo.value) return ''
   const { start, end, recordsDisplay, recordsTotal } = pageInfo.value
@@ -135,7 +141,7 @@ defineExpose({
     @change="selection.onChange"
     @click="actionMenus.onClick"
   >
-    <div class="v3dt-toolbar">
+    <div v-if="showToolbar" class="v3dt-toolbar">
       <div class="v3dt-toolbar-start">
         <label v-if="lengths.length" class="v3dt-length">
           <span>{{ text.show }}</span>

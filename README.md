@@ -315,7 +315,7 @@ on inside an element with `class="dark"`, `data-theme="dark"` or `data-bs-theme=
 ## Development
 
 ```bash
-npm run dev         # playground
+npm run dev         # playground with examples and a page of all states
 npm test
 npm run test:types
 npm run build

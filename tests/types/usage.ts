@@ -1,6 +1,6 @@
 import { createApp, h, ref } from 'vue'
-import Vue3Datatable, { DatatablePlugin } from 'vue3-datatable'
-import type { DatatableColumn, DatatableFilter, DatatableProps } from 'vue3-datatable'
+import Vue3Datatable, { DatatablePlugin } from 'vue3-datatable3'
+import type { DatatableColumn, DatatableFilter, DatatableProps } from 'vue3-datatable3'
 
 const columns: DatatableColumn[] = [
   { checkbox: true },

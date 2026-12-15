@@ -8,7 +8,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": [],
-    "paths": { "vue3-datatable": ["../../types/index.d.ts"] }
+    "paths": { "vue3-datatable3": ["../../types/index.d.ts"] }
   },
   "files": ["usage.ts"]
 }

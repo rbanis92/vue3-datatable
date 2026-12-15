@@ -21,7 +21,7 @@ No jQuery, no CSS framework and no icon font.
 ## Installation
 
 ```bash
-npm install vue3-datatable datatables.net
+npm install vue3-datatable3 datatables.net
 ```
 
 Requires Vue 3.3+ and DataTables.net 3.
@@ -31,8 +31,8 @@ Requires Vue 3.3+ and DataTables.net 3.
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { Vue3Datatable } from 'vue3-datatable'
-import 'vue3-datatable/style.css'
+import { Vue3Datatable } from 'vue3-datatable3'
+import 'vue3-datatable3/style.css'
 
 const selected = ref([])
 
@@ -78,8 +78,8 @@ Or register it for the whole app. The plugin can also set values for all tables:
 
 ```js
 import { createApp } from 'vue'
-import { DatatablePlugin } from 'vue3-datatable'
-import 'vue3-datatable/style.css'
+import { DatatablePlugin } from 'vue3-datatable3'
+import 'vue3-datatable3/style.css'
 
 createApp(App)
   .use(DatatablePlugin, {
@@ -99,10 +99,10 @@ createApp(App)
 ### Browser (CDN)
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/vue3-datatable/dist/vue3-datatable.css">
+<link rel="stylesheet" href="https://unpkg.com/vue3-datatable3/dist/vue3-datatable.css">
 <script src="https://unpkg.com/vue@3"></script>
 <script src="https://unpkg.com/datatables.net@3"></script>
-<script src="https://unpkg.com/vue3-datatable"></script>
+<script src="https://unpkg.com/vue3-datatable3"></script>
 <script>
   Vue.createApp({ /* ... */ }).use(Vue3Datatable.DatatablePlugin).mount('#app')
 </script>

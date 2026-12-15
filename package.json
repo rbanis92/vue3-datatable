@@ -1,0 +1,79 @@
+{
+  "name": "vue3-datatable",
+  "version": "1.0.0",
+  "description": "Vue 3 data table on DataTables.net v3: server-side data, search, filters, date range, bulk selection, column chooser, cell slots and mobile cards. No jQuery.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "datatable",
+    "datatables",
+    "datatables.net",
+    "table",
+    "grid",
+    "server-side",
+    "ajax",
+    "pagination",
+    "sorting",
+    "filter",
+    "bulk actions"
+  ],
+  "license": "MIT",
+  "author": "Anisur Rahaman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rbanis92/vue3-datatable.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rbanis92/vue3-datatable/issues"
+  },
+  "homepage": "https://github.com/rbanis92/vue3-datatable#readme",
+  "main": "dist/vue3-datatable.umd.js",
+  "module": "dist/vue3-datatable.mjs",
+  "unpkg": "dist/vue3-datatable.umd.js",
+  "jsdelivr": "dist/vue3-datatable.umd.js",
+  "types": "types/index.d.ts",
+  "style": "dist/vue3-datatable.css",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/vue3-datatable.mjs",
+      "require": "./dist/vue3-datatable.umd.js"
+    },
+    "./style.css": "./dist/vue3-datatable.css",
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "vite --config playground/vite.config.mjs",
+    "build": "vite build && node scripts/copy-styles.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:types": "tsc -p tests/types",
+    "prepublishOnly": "npm test && npm run test:types && npm run build"
+  },
+  "peerDependencies": {
+    "datatables.net": "^3.0.0",
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "datatables.net": "^3.1.8",
+    "datatables.net-buttons": "^4.1.4",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}

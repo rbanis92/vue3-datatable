@@ -1,0 +1,637 @@
+/* vue3-datatable: change the variables to get your own look */
+.v3dt {
+  --v3dt-primary: #0876d8;
+  --v3dt-primary-soft: #eaf5ff;
+  --v3dt-on-primary: #fff;
+  --v3dt-background: #fff;
+  --v3dt-header-background: #f4f8fc;
+  --v3dt-hover-background: #f9fcff;
+  --v3dt-text: #24415e;
+  --v3dt-text-strong: #294967;
+  --v3dt-text-muted: #5b7289;
+  --v3dt-border: #d9e9f8;
+  --v3dt-radius: 8px;
+  --v3dt-control-height: 34px;
+  --v3dt-font-size: 13px;
+  --v3dt-cell-padding: 7px 9px;
+  --v3dt-shadow: 0 12px 30px rgba(16, 67, 114, .07);
+  --v3dt-menu-shadow: 0 16px 34px rgba(16, 67, 114, .18);
+  --v3dt-menu-z-index: 1050;
+  --v3dt-card-label-width: 116px;
+
+  box-sizing: border-box;
+  border: 1px solid var(--v3dt-border);
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-background);
+  box-shadow: var(--v3dt-shadow);
+  color: var(--v3dt-text);
+  font-size: var(--v3dt-font-size);
+}
+
+.dark .v3dt,
+[data-theme="dark"] .v3dt,
+[data-bs-theme="dark"] .v3dt {
+  --v3dt-primary: #4ea8f5;
+  --v3dt-primary-soft: #173049;
+  --v3dt-on-primary: #0b1a29;
+  --v3dt-background: #14202c;
+  --v3dt-header-background: #1a2a3a;
+  --v3dt-hover-background: #192838;
+  --v3dt-text: #d3dfeb;
+  --v3dt-text-strong: #e8f0f7;
+  --v3dt-text-muted: #9db1c4;
+  --v3dt-border: #2b4054;
+  --v3dt-shadow: none;
+  --v3dt-menu-shadow: 0 16px 34px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+.v3dt *,
+.v3dt *::before,
+.v3dt *::after {
+  box-sizing: border-box;
+}
+
+.v3dt-icon {
+  flex: 0 0 auto;
+}
+
+/* ---- toolbar */
+
+.v3dt-toolbar,
+.v3dt-toolbar-start,
+.v3dt-toolbar-end,
+.v3dt-filters,
+.v3dt-dates,
+.v3dt-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.v3dt-toolbar {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--v3dt-border);
+}
+
+.v3dt-toolbar-end {
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.v3dt-filters:empty {
+  display: none;
+}
+
+.v3dt-length {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.v3dt-control,
+.v3dt-button {
+  height: var(--v3dt-control-height);
+  margin: 0;
+  border: 1px solid var(--v3dt-border);
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-background);
+  color: var(--v3dt-text);
+  font: inherit;
+}
+
+.v3dt-control {
+  max-width: 100%;
+  padding: 0 10px;
+}
+
+.v3dt-control:focus-visible,
+.v3dt-button:focus-visible,
+.v3dt-actions-toggle:focus-visible,
+.v3dt .dt-paging-button:focus-visible {
+  border-color: var(--v3dt-primary);
+  outline: 2px solid var(--v3dt-primary);
+  outline-offset: 1px;
+}
+
+.v3dt-filter {
+  min-width: 140px;
+}
+
+.v3dt-search {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+  max-width: 336px;
+}
+
+.v3dt-search .v3dt-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 10px;
+  color: var(--v3dt-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.v3dt-search .v3dt-control {
+  width: 100%;
+  padding-inline-start: 34px;
+}
+
+.v3dt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v3dt-button:hover {
+  border-color: var(--v3dt-primary);
+  color: var(--v3dt-primary);
+}
+
+.v3dt-button-primary,
+.v3dt-button-primary:hover {
+  border-color: var(--v3dt-primary);
+  background: var(--v3dt-primary);
+  color: var(--v3dt-on-primary);
+}
+
+.v3dt-button-danger {
+  border-color: #f1b5bf;
+  color: #c81e38;
+}
+
+.v3dt-button-danger:hover {
+  border-color: #c81e38;
+  background: #c81e38;
+  color: #fff;
+}
+
+.v3dt-button-icon {
+  width: var(--v3dt-control-height);
+  padding: 0;
+}
+
+.v3dt-bulk-count {
+  padding: 6px 10px;
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-primary-soft);
+  color: var(--v3dt-text-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- menus */
+
+.v3dt-dropdown {
+  flex: 0 0 auto;
+}
+
+.v3dt-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.v3dt-dropdown-toggle:hover,
+.v3dt-dropdown-toggle[aria-expanded="true"] {
+  border-color: var(--v3dt-primary);
+  color: var(--v3dt-primary);
+}
+
+.v3dt-menu {
+  position: fixed;
+  z-index: var(--v3dt-menu-z-index);
+  min-width: 180px;
+  max-width: calc(100vw - 16px);
+  max-height: min(60vh, 480px);
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--v3dt-border);
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-background);
+  box-shadow: var(--v3dt-menu-shadow);
+  white-space: nowrap;
+}
+
+.v3dt-menu[hidden] {
+  display: none;
+}
+
+.v3dt-menu-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.v3dt-menu-check:hover,
+.v3dt-menu-check:focus-within {
+  background: var(--v3dt-primary-soft);
+}
+
+.v3dt input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--v3dt-primary);
+  cursor: pointer;
+}
+
+.v3dt input[type="checkbox"]:disabled {
+  cursor: default;
+}
+
+/* ---- table */
+
+.v3dt .dt-container {
+  position: relative;
+}
+
+.v3dt .dt-layout-table {
+  overflow-x: auto;
+}
+
+.v3dt .dt-layout-row:not(.dt-layout-table) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.v3dt .dt-layout-cell:empty {
+  display: none;
+}
+
+.v3dt .dt-layout-end {
+  margin-inline-start: auto;
+}
+
+.v3dt .v3dt-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: inherit;
+}
+
+.v3dt .v3dt-table th,
+.v3dt .v3dt-table td {
+  padding: var(--v3dt-cell-padding);
+  border: 0 solid var(--v3dt-border);
+  border-bottom-width: 1px;
+  line-height: 1.35;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.v3dt .v3dt-table thead th,
+.v3dt .v3dt-table tfoot th {
+  background: var(--v3dt-header-background);
+  color: var(--v3dt-text-strong);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.v3dt .v3dt-table tbody tr:hover > td {
+  background: var(--v3dt-hover-background);
+}
+
+.v3dt .v3dt-table tbody tr.v3dt-selected > td {
+  background: var(--v3dt-primary-soft);
+}
+
+.v3dt .v3dt-table.nowrap td {
+  white-space: nowrap;
+}
+
+.v3dt .v3dt-table .dt-type-numeric,
+.v3dt .v3dt-table .dt-type-date,
+.v3dt .v3dt-table .dt-right {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3dt .v3dt-table .dt-left {
+  text-align: start;
+}
+
+.v3dt .v3dt-table .dt-center,
+.v3dt .v3dt-table .v3dt-check-cell {
+  text-align: center;
+}
+
+.v3dt .v3dt-table .v3dt-check-cell {
+  width: 42px;
+}
+
+.v3dt .v3dt-table .v3dt-check-cell input {
+  vertical-align: middle;
+}
+
+.v3dt .dt-column-header,
+.v3dt .dt-column-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v3dt .dt-type-numeric .dt-column-header,
+.v3dt .dt-type-date .dt-column-header,
+.v3dt .dt-right .dt-column-header {
+  flex-direction: row-reverse;
+}
+
+.v3dt .dt-column-title {
+  flex: 1;
+}
+
+.v3dt .dt-orderable-asc,
+.v3dt .dt-orderable-desc {
+  cursor: pointer;
+}
+
+.v3dt .dt-column-order {
+  position: relative;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 14px;
+}
+
+.v3dt .dt-orderable-none:not(.dt-ordering-asc, .dt-ordering-desc) .dt-column-order {
+  display: none;
+}
+
+.v3dt .dt-orderable-asc .dt-column-order::before,
+.v3dt .dt-ordering-asc .dt-column-order::before,
+.v3dt .dt-orderable-desc .dt-column-order::after,
+.v3dt .dt-ordering-desc .dt-column-order::after {
+  position: absolute;
+  left: 0;
+  border: 4px solid transparent;
+  content: "";
+  opacity: .25;
+}
+
+.v3dt .dt-orderable-asc .dt-column-order::before,
+.v3dt .dt-ordering-asc .dt-column-order::before {
+  bottom: calc(50% + 1px);
+  border-top-width: 0;
+  border-bottom: 6px solid currentColor;
+}
+
+.v3dt .dt-orderable-desc .dt-column-order::after,
+.v3dt .dt-ordering-desc .dt-column-order::after {
+  top: calc(50% + 1px);
+  border-bottom-width: 0;
+  border-top: 6px solid currentColor;
+}
+
+.v3dt .dt-ordering-asc .dt-column-order::before,
+.v3dt .dt-ordering-desc .dt-column-order::after {
+  color: var(--v3dt-primary);
+  opacity: 1;
+}
+
+.v3dt .v3dt-table td.dt-empty {
+  padding: 34px 18px;
+  color: var(--v3dt-text-muted);
+  text-align: center;
+}
+
+/* tables with "scrollX" or "scrollY" are split in two, the second header only sets the widths */
+.v3dt .dt-scroll-body thead th,
+.v3dt .dt-scroll-body thead td,
+.v3dt .dt-scroll-body tfoot th,
+.v3dt .dt-scroll-body tfoot td {
+  height: 0;
+  padding-block: 0;
+  border-block-width: 0;
+}
+
+.v3dt .dt-scroll-sizing {
+  height: 0;
+  overflow: hidden;
+}
+
+.v3dt .dt-processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  padding: 10px 18px;
+  border: 1px solid var(--v3dt-border);
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-background);
+  box-shadow: var(--v3dt-menu-shadow);
+  color: var(--v3dt-primary);
+  font-weight: 600;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.v3dt .dt-processing > div:last-child {
+  width: 18px;
+  height: 18px;
+  margin: 6px auto 0;
+  border: 2px solid var(--v3dt-border);
+  border-top-color: var(--v3dt-primary);
+  border-radius: 50%;
+  animation: v3dt-spin .8s linear infinite;
+}
+
+.v3dt .dt-processing > div:last-child > div {
+  display: none;
+}
+
+@keyframes v3dt-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3dt .dt-processing > div:last-child {
+    animation-duration: 4s;
+  }
+}
+
+/* ---- footer */
+
+.v3dt-info {
+  color: var(--v3dt-text-muted);
+}
+
+.v3dt .dt-paging nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.v3dt .dt-paging-button {
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid var(--v3dt-border);
+  border-radius: var(--v3dt-radius);
+  background: var(--v3dt-background);
+  color: var(--v3dt-text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v3dt .dt-paging-button:hover:not(.disabled, .current) {
+  border-color: var(--v3dt-primary);
+  color: var(--v3dt-primary);
+}
+
+.v3dt .dt-paging-button.current {
+  border-color: var(--v3dt-primary);
+  background: var(--v3dt-primary);
+  color: var(--v3dt-on-primary);
+}
+
+.v3dt .dt-paging-button.disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* ---- row actions (normalizeRowActions) */
+
+.v3dt-actions {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.v3dt-actions-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid var(--v3dt-border);
+  border-radius: 6px;
+  background: var(--v3dt-background);
+  color: inherit;
+  cursor: pointer;
+}
+
+.v3dt-actions-toggle::before {
+  border: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  border-bottom-width: 0;
+  content: "";
+}
+
+.v3dt-actions-menu > a,
+.v3dt-actions-menu > button,
+.v3dt-actions-menu > form > button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--v3dt-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.v3dt-actions-menu > a:hover,
+.v3dt-actions-menu > button:hover,
+.v3dt-actions-menu > form > button:hover {
+  background: var(--v3dt-primary-soft);
+}
+
+/* ---- phones */
+
+@media (max-width: 767px) {
+  .v3dt-toolbar-end {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .v3dt-search {
+    max-width: none;
+  }
+
+  .v3dt-cards .dt-layout-table {
+    overflow: visible;
+    padding: 0 10px;
+  }
+
+  /* every row is a card, the names of the columns stand before the values */
+  .v3dt-cards .v3dt-table thead {
+    display: none;
+  }
+
+  .v3dt-cards .v3dt-table,
+  .v3dt-cards .v3dt-table tbody,
+  .v3dt-cards .v3dt-table tbody tr {
+    display: block;
+    width: 100%;
+  }
+
+  .v3dt-cards .v3dt-table tbody tr {
+    margin: 10px 0;
+    border: 1px solid var(--v3dt-border);
+    border-radius: var(--v3dt-radius);
+  }
+
+  .v3dt.v3dt-cards .v3dt-table tbody td {
+    display: grid;
+    grid-template-columns: var(--v3dt-card-label-width) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    overflow-wrap: anywhere;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .v3dt-cards .v3dt-table tbody td::before {
+    color: var(--v3dt-text-muted);
+    content: attr(data-label);
+    font-weight: 700;
+  }
+
+  .v3dt-cards .v3dt-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .v3dt.v3dt-cards .v3dt-table tbody td:not([data-label]) {
+    display: block;
+  }
+
+  .v3dt-cards .v3dt-table tbody td:not([data-label])::before {
+    content: none;
+  }
+
+  .v3dt-cards .v3dt-table tbody tr:has(> td.dt-empty) {
+    border: 0;
+  }
+
+  .v3dt.v3dt-cards .v3dt-table tbody td.dt-empty {
+    text-align: center;
+  }
+}
